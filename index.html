@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <title>CampusFlow — Student Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="CampusFlow home">
+        <span class="brand-mark">c</span><span>campus<span class="brand-accent">flow</span></span>
+      </a>
+      <div class="top-note"><span class="secure-dot"></span> Secure student registration</div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <div class="eyebrow"><span></span> STUDENT PORTAL · 2026–27</div>
+        <h1>Start your<br><em>next chapter.</em></h1>
+        <p>Complete the registration form to create your student profile. Make sure your details are accurate before submitting.</p>
+        <div class="intro-points">
+          <div><span class="point-icon">✓</span><span><b>Simple registration</b><small>A clear, guided form</small></span></div>
+          <div><span class="point-icon">⌑</span><span><b>Your details, organized</b><small>Academic and contact information</small></span></div>
+          <div><span class="point-icon">↗</span><span><b>Ready for campus</b><small>Review your information before submit</small></span></div>
+        </div>
+        <div class="intro-footer">CAMPUSFLOW <span>·</span> STUDENT SERVICES</div>
+      </section>
+
+      <section class="form-card">
+        <div class="form-heading">
+          <div>
+            <div class="step-label">STUDENT DETAILS <span>01 / 01</span></div>
+            <h2>Create your profile</h2>
+            <p>Fields marked with <b>*</b> are required.</p>
+          </div>
+          <div class="heading-icon">✦</div>
+        </div>
+
+        <form id="registrationForm" novalidate>
+          <div class="section-title"><span>01</span> Personal information</div>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="fullName">Full name <b>*</b></label>
+              <input id="fullName" name="fullName" type="text" placeholder="Enter your full name" autocomplete="name" required minlength="3" />
+              <small class="error" data-error="fullName"></small>
+            </div>
+            <div class="field">
+              <label for="dob">Date of birth <b>*</b></label>
+              <input id="dob" name="dob" type="date" required />
+              <small class="error" data-error="dob"></small>
+            </div>
+            <div class="field">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender">
+                <option value="">Select gender</option>
+                <option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="email">Email address <b>*</b></label>
+              <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required />
+              <small class="error" data-error="email"></small>
+            </div>
+            <div class="field">
+              <label for="phone">Mobile number <b>*</b></label>
+              <input id="phone" name="phone" type="tel" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" required />
+              <small class="error" data-error="phone"></small>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="section-title"><span>02</span> Academic information</div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="registerNo">Register number <b>*</b></label>
+              <input id="registerNo" name="registerNo" type="text" placeholder="Enter register number" required />
+              <small class="error" data-error="registerNo"></small>
+            </div>
+            <div class="field">
+              <label for="department">Department <b>*</b></label>
+              <select id="department" name="department" required>
+                <option value="">Select department</option>
+                <option>Artificial Intelligence &amp; Data Science</option>
+                <option>Computer Science &amp; Engineering</option>
+                <option>Information Technology</option>
+                <option>Electronics &amp; Communication Engineering</option>
+                <option>Electrical &amp; Electronics Engineering</option>
+                <option>Mechanical Engineering</option>
+                <option>Civil Engineering</option>
+                <option>Other</option>
+              </select>
+              <small class="error" data-error="department"></small>
+            </div>
+            <div class="field">
+              <label for="year">Year of study <b>*</b></label>
+              <select id="year" name="year" required>
+                <option value="">Select year</option>
+                <option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option>
+              </select>
+              <small class="error" data-error="year"></small>
+            </div>
+            <div class="field">
+              <label for="semester">Semester</label>
+              <select id="semester" name="semester">
+                <option value="">Select semester</option>
+                <option>Semester 1</option><option>Semester 2</option><option>Semester 3</option><option>Semester 4</option>
+                <option>Semester 5</option><option>Semester 6</option><option>Semester 7</option><option>Semester 8</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="college">College / Institution <b>*</b></label>
+              <input id="college" name="college" type="text" placeholder="Enter your college name" required />
+              <small class="error" data-error="college"></small>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="section-title"><span>03</span> Address information</div>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="address">Address</label>
+              <textarea id="address" name="address" rows="2" placeholder="House / street / area"></textarea>
+            </div>
+            <div class="field">
+              <label for="city">City</label>
+              <input id="city" name="city" type="text" placeholder="Your city" />
+            </div>
+            <div class="field">
+              <label for="pincode">PIN code</label>
+              <input id="pincode" name="pincode" type="text" placeholder="6-digit PIN code" inputmode="numeric" maxlength="6" />
+              <small class="error" data-error="pincode"></small>
+            </div>
+          </div>
+
+          <label class="consent">
+            <input id="consent" type="checkbox" required />
+            <span>I confirm that the information provided is accurate to the best of my knowledge. <b>*</b></span>
+          </label>
+          <small class="error consent-error" data-error="consent"></small>
+
+          <div class="form-actions">
+            <button class="reset-btn" type="reset">Clear form</button>
+            <button class="submit-btn" type="submit">Submit registration <span>→</span></button>
+          </div>
+          <p class="privacy-note">Your information is used for this demo registration only. This frontend does not send data to a server.</p>
+        </form>
+      </section>
+    </main>
+    <footer><span>© 2026 CampusFlow</span><span>Student registration portal <i>·</i> Demo interface</span></footer>
+  </div>
+
+  <div class="success-overlay hidden" id="successOverlay" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="success-card">
+      <div class="success-icon">✓</div>
+      <div class="success-kicker">REGISTRATION COMPLETE</div>
+      <h2 id="successTitle">You're all set!</h2>
+      <p>Your details have been validated and saved in this page session.</p>
+      <div class="reference-box"><small>STUDENT NAME</small><b id="successName">—</b><small>REGISTER NUMBER</small><b id="successReg">—</b></div>
+      <button id="closeSuccess" class="submit-btn">Back to form <span>→</span></button>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
